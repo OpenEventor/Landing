@@ -78,7 +78,7 @@ export default function Home() {
           pt: { xs: 7, md: 12 },
           pb: { xs: 7, md: 11 },
           background:
-            'radial-gradient(1100px 520px at 50% -10%, rgba(220,51,0,0.10), rgba(220,51,0,0) 70%)',
+            'radial-gradient(1100px 520px at 50% -10%, rgba(216,112,0,0.10), rgba(216,112,0,0) 70%)',
         }}
       >
         <Container maxWidth="md">

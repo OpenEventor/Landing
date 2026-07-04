@@ -1,7 +1,7 @@
 import { createTheme } from '@mui/material/styles'
 
-// OpenEventor brand red-orange
-const BRAND = '#DC3300'
+// OpenEventor brand orange — matches the web app's primary (ThemeContext #D87000)
+const BRAND = '#D87000'
 
 const theme = createTheme({
   palette: {

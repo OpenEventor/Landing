@@ -22,7 +22,7 @@ export default function LogoBadge({ size = 40 }: LogoBadgeProps) {
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
-        boxShadow: '0 4px 14px rgba(220, 51, 0, 0.28)',
+        boxShadow: '0 4px 14px rgba(216, 112, 0, 0.28)',
       }}
     >
       <Box
