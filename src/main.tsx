@@ -11,6 +11,7 @@ import '@fontsource/inter/800.css'
 import theme from './theme'
 import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
+import Downloads from './pages/Downloads'
 import Privacy from './pages/Privacy'
 
 createRoot(document.getElementById('root')!).render(
@@ -21,6 +22,7 @@ createRoot(document.getElementById('root')!).render(
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/downloads" element={<Downloads />} />
           <Route path="/privacy" element={<Privacy />} />
         </Routes>
       </BrowserRouter>

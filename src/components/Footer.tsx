@@ -32,7 +32,16 @@ export default function Footer() {
             </Typography>
           </Stack>
 
-          <Stack direction="row" spacing={3} alignItems="center">
+          <Stack direction="row" spacing={{ xs: 2, sm: 3 }} alignItems="center" flexWrap="wrap" useFlexGap>
+            <Link
+              component={RouterLink}
+              to="/downloads"
+              color="text.secondary"
+              underline="hover"
+              variant="body2"
+            >
+              Downloads
+            </Link>
             <Link
               component={RouterLink}
               to="/privacy"
@@ -51,6 +60,26 @@ export default function Footer() {
               variant="body2"
             >
               GitHub
+            </Link>
+            <Link
+              href="https://reddit.com/r/openeventor"
+              target="_blank"
+              rel="noopener noreferrer"
+              color="text.secondary"
+              underline="hover"
+              variant="body2"
+            >
+              Reddit
+            </Link>
+            <Link
+              href="https://t.me/openeventor"
+              target="_blank"
+              rel="noopener noreferrer"
+              color="text.secondary"
+              underline="hover"
+              variant="body2"
+            >
+              Telegram
             </Link>
           </Stack>
         </Stack>

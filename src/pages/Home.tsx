@@ -1,22 +1,14 @@
-import {
-  Box,
-  Container,
-  Typography,
-  Button,
-  Stack,
-} from '@mui/material'
+import { Box, Container, Typography, Button, Stack } from '@mui/material'
+import { Link as RouterLink } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import LogoBadge from '../components/LogoBadge'
-import AppStoreBadge from '../components/AppStoreBadge'
+import ScreenshotTabs from '../components/ScreenshotTabs'
 
-const GITHUB_URL = 'https://github.com/OpenEventor/OpenEventor'
-
-const SCREENSHOTS = [
-  { src: '/screenshots/en-02-event-hub.png', caption: 'Event hub' },
-  { src: '/screenshots/en-03-issues.png', caption: 'Issue resolver' },
-  { src: '/screenshots/en-04-competitors.png', caption: 'Competitor list' },
-  { src: '/screenshots/en-05-competitor-card.png', caption: 'Competitor card' },
+const HERO_SHOTS: { src: string; side: boolean }[] = [
+  { src: '/screenshots/iphone-hub.png', side: true },
+  { src: '/screenshots/iphone-monitor.png', side: false },
+  { src: '/screenshots/iphone-protocols.png', side: true },
 ]
 
 const FEATURES: { title: string; body: string }[] = [
@@ -75,8 +67,8 @@ export default function Home() {
         sx={{
           position: 'relative',
           overflow: 'hidden',
-          pt: { xs: 7, md: 12 },
-          pb: { xs: 7, md: 11 },
+          pt: { xs: 6, md: 11 },
+          pb: { xs: 6, md: 10 },
           background:
             'radial-gradient(1100px 520px at 50% -10%, rgba(216,112,0,0.10), rgba(216,112,0,0) 70%)',
         }}
@@ -95,80 +87,58 @@ export default function Home() {
             <Typography
               variant="h5"
               color="text.secondary"
-              sx={{ maxWidth: 640, fontWeight: 400, fontSize: { xs: '1.1rem', md: '1.35rem' } }}
+              sx={{ maxWidth: 660, fontWeight: 400, fontSize: { xs: '1.1rem', md: '1.35rem' } }}
             >
-              Offline sports-event timing — orienteering &amp; ski racing, on your iPhone &amp; iPad.
+              Offline sports-event timing for orienteering and endurance sports — on your iPhone
+              and iPad.
             </Typography>
 
-            <Stack
-              direction={{ xs: 'column', sm: 'row' }}
-              spacing={2}
-              alignItems="center"
-              sx={{ pt: 2 }}
-            >
-              <AppStoreBadge />
+            <Box sx={{ pt: 2 }}>
               <Button
+                component={RouterLink}
+                to="/downloads"
                 variant="contained"
                 size="large"
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{ px: 3, py: 1.5, fontSize: '1rem' }}
+                sx={{ px: 4, py: 1.5, fontSize: '1.05rem' }}
               >
-                OpenEventor for web on GitHub
+                Downloads
               </Button>
-            </Stack>
+            </Box>
+
+            {/* Hero screenshot cluster */}
+            <Box
+              sx={{
+                pt: { xs: 5, md: 7 },
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'flex-end',
+                gap: { xs: 1.5, md: 2.5 },
+                width: '100%',
+              }}
+            >
+              {HERO_SHOTS.map((s) => (
+                <Box
+                  key={s.src}
+                  component="img"
+                  src={s.src}
+                  alt=""
+                  sx={{
+                    display: s.side ? { xs: 'none', sm: 'block' } : 'block',
+                    width: { xs: 172, sm: 182, md: 214 },
+                    height: 'auto',
+                    borderRadius: 3,
+                    boxShadow: '0 18px 48px rgba(0,0,0,0.16)',
+                    transform: s.side ? 'none' : { xs: 'none', sm: 'translateY(-16px)' },
+                  }}
+                />
+              ))}
+            </Box>
           </Stack>
         </Container>
       </Box>
 
-      {/* Screenshots strip */}
-      <Box component="section" sx={{ py: { xs: 4, md: 6 }, bgcolor: '#fafafa' }}>
-        <Container maxWidth="lg">
-          <Box
-            sx={{
-              display: 'flex',
-              gap: { xs: 2, md: 3 },
-              overflowX: 'auto',
-              pb: 2,
-              px: 0.5,
-              scrollSnapType: 'x mandatory',
-              '&::-webkit-scrollbar': { height: 8 },
-              '&::-webkit-scrollbar-thumb': {
-                bgcolor: 'rgba(0,0,0,0.18)',
-                borderRadius: 4,
-              },
-            }}
-          >
-            {SCREENSHOTS.map((shot) => (
-              <Stack
-                key={shot.src}
-                spacing={1.25}
-                alignItems="center"
-                sx={{ scrollSnapAlign: 'center', flexShrink: 0 }}
-              >
-                <Box
-                  component="img"
-                  src={shot.src}
-                  alt={shot.caption}
-                  loading="lazy"
-                  sx={{
-                    width: { xs: 220, md: 260 },
-                    height: 'auto',
-                    borderRadius: 3,
-                    border: '1px solid',
-                    borderColor: 'divider',
-                    boxShadow: '0 10px 30px rgba(0,0,0,0.10)',
-                  }}
-                />
-                <Typography variant="body2" color="text.secondary">
-                  {shot.caption}
-                </Typography>
-              </Stack>
-            ))}
-          </Box>
-        </Container>
-      </Box>
+      {/* Screenshots — iPhone / iPad / Web tabs */}
+      <ScreenshotTabs />
 
       {/* Features */}
       <Box component="section" sx={{ py: { xs: 6, md: 10 } }}>

@@ -38,6 +38,9 @@ export default function Header() {
 
           <Box sx={{ flexGrow: 1 }} />
 
+          <Button component={RouterLink} to="/downloads" sx={{ color: 'text.primary', fontWeight: 600 }}>
+            Downloads
+          </Button>
           <Button
             href={GITHUB_URL}
             target="_blank"
@@ -46,7 +49,11 @@ export default function Header() {
           >
             GitHub
           </Button>
-          <Button component={RouterLink} to="/privacy" sx={{ color: 'text.secondary' }}>
+          <Button
+            component={RouterLink}
+            to="/privacy"
+            sx={{ color: 'text.secondary', display: { xs: 'none', sm: 'inline-flex' } }}
+          >
             Privacy
           </Button>
         </Toolbar>
