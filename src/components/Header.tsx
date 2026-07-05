@@ -38,6 +38,9 @@ export default function Header() {
 
           <Box sx={{ flexGrow: 1 }} />
 
+          <Button component={RouterLink} to="/" sx={{ color: 'text.primary', fontWeight: 600 }}>
+            Main
+          </Button>
           <Button component={RouterLink} to="/downloads" sx={{ color: 'text.primary', fontWeight: 600 }}>
             Downloads
           </Button>

@@ -35,6 +35,15 @@ export default function Footer() {
           <Stack direction="row" spacing={{ xs: 2, sm: 3 }} alignItems="center" flexWrap="wrap" useFlexGap>
             <Link
               component={RouterLink}
+              to="/"
+              color="text.secondary"
+              underline="hover"
+              variant="body2"
+            >
+              Main
+            </Link>
+            <Link
+              component={RouterLink}
               to="/downloads"
               color="text.secondary"
               underline="hover"

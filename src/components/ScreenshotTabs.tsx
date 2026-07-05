@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Box, Container, Stack, Typography, Chip, Button } from '@mui/material'
+import { Box, Container, Stack, Typography, Chip, Button, IconButton } from '@mui/material'
 
 const GITHUB_URL = 'https://github.com/OpenEventor/OpenEventor'
 
@@ -35,87 +35,130 @@ const TABS: { key: Platform; label: string }[] = [
   { key: 'web', label: 'Web' },
 ]
 
-const IMG_WIDTH: Record<Platform, { xs: number; md: number }> = {
-  iphone: { xs: 208, md: 248 },
-  ipad: { xs: 300, md: 380 },
-  web: { xs: 320, md: 560 },
+const SIZES: Record<Platform, { center: { xs: number; md: number }; side: { xs: number; md: number } }> = {
+  iphone: { center: { xs: 198, md: 244 }, side: { xs: 116, md: 150 } },
+  ipad: { center: { xs: 280, md: 404 }, side: { xs: 150, md: 224 } },
+  web: { center: { xs: 320, md: 560 }, side: { xs: 180, md: 300 } },
 }
+
+function Chevron({ dir }: { dir: 'left' | 'right' }) {
+  return (
+    <Box component="svg" viewBox="0 0 24 24" sx={{ width: 26, height: 26, fill: 'currentColor' }}>
+      <path
+        d={
+          dir === 'left'
+            ? 'M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z'
+            : 'M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'
+        }
+      />
+    </Box>
+  )
+}
+
+const arrowSx = (side: 'left' | 'right') => ({
+  position: 'absolute' as const,
+  top: '50%',
+  [side]: { xs: -6, md: 4 },
+  transform: 'translateY(-50%)',
+  bgcolor: 'rgba(255,255,255,0.92)',
+  color: 'text.primary',
+  boxShadow: '0 4px 16px rgba(0,0,0,0.16)',
+  zIndex: 2,
+  '&:hover': { bgcolor: '#fff' },
+})
 
 export default function ScreenshotTabs() {
   const [tab, setTab] = useState<Platform>('iphone')
+  const [index, setIndex] = useState(0)
+
   const shots = SHOTS[tab]
-  const width = IMG_WIDTH[tab]
+  const size = SIZES[tab]
+  const n = shots.length
+
+  const go = (delta: number) => setIndex((i) => (i + delta + n) % n)
+  const selectTab = (p: Platform) => {
+    setTab(p)
+    setIndex(0)
+  }
 
   return (
     <Box component="section" sx={{ py: { xs: 5, md: 8 }, bgcolor: '#fafafa' }}>
       <Container maxWidth="lg">
-        <Stack
-          direction="row"
-          spacing={1.5}
-          justifyContent="center"
-          sx={{ mb: { xs: 3.5, md: 4.5 } }}
-        >
+        <Typography variant="h3" textAlign="center" sx={{ mb: { xs: 3, md: 4 } }}>
+          Screenshots
+        </Typography>
+
+        <Stack direction="row" spacing={1.5} justifyContent="center" sx={{ mb: { xs: 3.5, md: 4.5 } }}>
           {TABS.map((t) => {
             const selected = tab === t.key
             return (
               <Chip
                 key={t.key}
                 label={t.label}
-                onClick={() => setTab(t.key)}
+                onClick={() => selectTab(t.key)}
                 color={selected ? 'primary' : 'default'}
                 variant={selected ? 'filled' : 'outlined'}
-                sx={{
-                  px: 1.75,
-                  height: 40,
-                  fontSize: '0.95rem',
-                  fontWeight: 600,
-                  borderRadius: 999,
-                }}
+                sx={{ px: 1.75, height: 40, fontSize: '0.95rem', fontWeight: 600, borderRadius: 999 }}
               />
             )
           })}
         </Stack>
 
-        {shots.length > 0 ? (
-          <Box
-            sx={{
-              display: 'flex',
-              gap: { xs: 2, md: 3 },
-              overflowX: 'auto',
-              pb: 2,
-              px: 0.5,
-              scrollSnapType: 'x mandatory',
-              '&::-webkit-scrollbar': { height: 8 },
-              '&::-webkit-scrollbar-thumb': { bgcolor: 'rgba(0,0,0,0.18)', borderRadius: 4 },
-            }}
-          >
-            {shots.map((s) => (
-              <Stack
-                key={s.src}
-                spacing={1.25}
-                alignItems="center"
-                sx={{ scrollSnapAlign: 'center', flexShrink: 0 }}
-              >
-                <Box
-                  component="img"
-                  src={s.src}
-                  alt={s.caption}
-                  loading="lazy"
-                  sx={{
-                    width: width,
-                    height: 'auto',
-                    borderRadius: 3,
-                    border: '1px solid',
-                    borderColor: 'divider',
-                    boxShadow: '0 10px 30px rgba(0,0,0,0.10)',
-                    bgcolor: '#fff',
-                  }}
-                />
-                <Typography variant="body2" color="text.secondary">
-                  {s.caption}
-                </Typography>
-              </Stack>
-            ))}
+        {n > 0 ? (
+          <Box sx={{ maxWidth: 780, mx: 'auto' }}>
+            {/* Coverflow: center sharp, neighbours blurred + dimmed, arrows to cycle */}
+            <Box
+              sx={{
+                position: 'relative',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: { xs: 1, md: 2.5 },
+                overflow: 'hidden',
+                py: 2,
+              }}
+            >
+              {[-1, 0, 1].map((off) => {
+                const shot = shots[(index + off + n) % n]
+                const center = off === 0
+                return (
+                  <Box
+                    component="img"
+                    key={off}
+                    src={shot.src}
+                    alt={center ? shot.caption : ''}
+                    loading="lazy"
+                    onClick={() => (center ? undefined : go(off))}
+                    sx={{
+                      width: center ? size.center : size.side,
+                      height: 'auto',
+                      flexShrink: 0,
+                      borderRadius: 3,
+                      bgcolor: '#fff',
+                      border: '1px solid',
+                      borderColor: 'divider',
+                      cursor: center ? 'default' : 'pointer',
+                      filter: center ? 'none' : 'blur(2px)',
+                      opacity: center ? 1 : 0.5,
+                      transform: center ? 'none' : 'scale(0.94)',
+                      boxShadow: center ? '0 18px 48px rgba(0,0,0,0.18)' : 'none',
+                      transition: 'opacity .3s ease, filter .3s ease, transform .3s ease',
+                    }}
+                  />
+                )
+              })}
+
+              <IconButton aria-label="Previous screenshot" onClick={() => go(-1)} sx={arrowSx('left')}>
+                <Chevron dir="left" />
+              </IconButton>
+              <IconButton aria-label="Next screenshot" onClick={() => go(1)} sx={arrowSx('right')}>
+                <Chevron dir="right" />
+              </IconButton>
+            </Box>
+
+            <Typography variant="body1" color="text.secondary" textAlign="center" sx={{ mt: 1.5, fontWeight: 500 }}>
+              {shots[index].caption}
+            </Typography>
           </Box>
         ) : (
           <Stack spacing={2} alignItems="center" sx={{ py: { xs: 5, md: 7 }, textAlign: 'center' }}>
@@ -125,13 +168,7 @@ export default function ScreenshotTabs() {
             <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 440 }}>
               OpenEventor for web is open source. Explore or self-host it from GitHub.
             </Typography>
-            <Button
-              variant="outlined"
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              component="a"
-            >
+            <Button variant="outlined" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
               View web version on GitHub
             </Button>
           </Stack>

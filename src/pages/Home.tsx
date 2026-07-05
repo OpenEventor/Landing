@@ -5,17 +5,7 @@ import Footer from '../components/Footer'
 import LogoBadge from '../components/LogoBadge'
 import ScreenshotTabs from '../components/ScreenshotTabs'
 
-const HERO_SHOTS: { src: string; side: boolean }[] = [
-  { src: '/screenshots/iphone-hub.png', side: true },
-  { src: '/screenshots/iphone-monitor.png', side: false },
-  { src: '/screenshots/iphone-protocols.png', side: true },
-]
-
 const FEATURES: { title: string; body: string }[] = [
-  {
-    title: 'Fully offline',
-    body: 'Run an entire event with no internet connection. Nothing depends on the cloud.',
-  },
   {
     title: 'Import & export the database',
     body: 'Your whole event lives in a single SQLite file you can back up, move between devices, or share.',
@@ -103,35 +93,6 @@ export default function Home() {
               >
                 Downloads
               </Button>
-            </Box>
-
-            {/* Hero screenshot cluster */}
-            <Box
-              sx={{
-                pt: { xs: 5, md: 7 },
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'flex-end',
-                gap: { xs: 1.5, md: 2.5 },
-                width: '100%',
-              }}
-            >
-              {HERO_SHOTS.map((s) => (
-                <Box
-                  key={s.src}
-                  component="img"
-                  src={s.src}
-                  alt=""
-                  sx={{
-                    display: s.side ? { xs: 'none', sm: 'block' } : 'block',
-                    width: { xs: 172, sm: 182, md: 214 },
-                    height: 'auto',
-                    borderRadius: 3,
-                    boxShadow: '0 18px 48px rgba(0,0,0,0.16)',
-                    transform: s.side ? 'none' : { xs: 'none', sm: 'translateY(-16px)' },
-                  }}
-                />
-              ))}
             </Box>
           </Stack>
         </Container>
