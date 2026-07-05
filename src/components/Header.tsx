@@ -16,7 +16,7 @@ export default function Header() {
       }}
     >
       <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ gap: 1.5 }}>
+        <Toolbar disableGutters sx={{ gap: 1 }}>
           <Box
             component={RouterLink}
             to="/"
@@ -26,6 +26,7 @@ export default function Header() {
               gap: 1.25,
               textDecoration: 'none',
               color: 'text.primary',
+              flexShrink: 0,
             }}
           >
             <LogoBadge size={36} />
@@ -34,24 +35,40 @@ export default function Header() {
             </Typography>
           </Box>
 
-          <Box sx={{ flexGrow: 1 }} />
-
-          <Button component={RouterLink} to="/" sx={{ color: 'text.primary', fontWeight: 600 }}>
-            Main
-          </Button>
-          <Button component={RouterLink} to="/downloads" sx={{ color: 'text.primary', fontWeight: 600 }}>
-            Downloads
-          </Button>
-          <Button href="https://blog.openeventor.com" sx={{ color: 'text.primary', fontWeight: 600 }}>
-            Blog
-          </Button>
-          <Button
-            component={RouterLink}
-            to="/privacy"
-            sx={{ color: 'text.secondary', display: { xs: 'none', sm: 'inline-flex' } }}
+          {/* Nav: right-aligned on desktop, horizontally scrollable on mobile so
+              it never wraps / breaks the header. */}
+          <Box
+            sx={{
+              flexGrow: 1,
+              minWidth: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: { xs: 'flex-start', sm: 'flex-end' },
+              gap: { xs: 0, sm: 0.5 },
+              overflowX: 'auto',
+              flexWrap: 'nowrap',
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
+              '&::-webkit-scrollbar': { display: 'none' },
+            }}
           >
-            Privacy
-          </Button>
+            <Button component={RouterLink} to="/" sx={{ flexShrink: 0, color: 'text.primary', fontWeight: 600 }}>
+              Main
+            </Button>
+            <Button
+              component={RouterLink}
+              to="/downloads"
+              sx={{ flexShrink: 0, color: 'text.primary', fontWeight: 600 }}
+            >
+              Downloads
+            </Button>
+            <Button href="https://blog.openeventor.com" sx={{ flexShrink: 0, color: 'text.primary', fontWeight: 600 }}>
+              Blog
+            </Button>
+            <Button component={RouterLink} to="/privacy" sx={{ flexShrink: 0, color: 'text.secondary' }}>
+              Privacy
+            </Button>
+          </Box>
         </Toolbar>
       </Container>
     </AppBar>
