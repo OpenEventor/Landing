@@ -50,6 +50,14 @@ export default function Footer() {
               Downloads
             </Link>
             <Link
+              href="https://blog.openeventor.com"
+              color="text.secondary"
+              underline="hover"
+              variant="body2"
+            >
+              Blog
+            </Link>
+            <Link
               component={RouterLink}
               to="/privacy"
               color="text.secondary"

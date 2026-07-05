@@ -42,6 +42,9 @@ export default function Header() {
           <Button component={RouterLink} to="/downloads" sx={{ color: 'text.primary', fontWeight: 600 }}>
             Downloads
           </Button>
+          <Button href="https://blog.openeventor.com" sx={{ color: 'text.primary', fontWeight: 600 }}>
+            Blog
+          </Button>
           <Button
             component={RouterLink}
             to="/privacy"
