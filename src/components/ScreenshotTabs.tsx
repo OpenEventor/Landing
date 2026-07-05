@@ -33,7 +33,13 @@ const SHOTS: Record<Platform, Shot[]> = {
     { src: '/screenshots/ipad-timing.png', caption: 'Timing system setup' },
     { src: '/screenshots/ipad-settings.png', caption: 'Settings' },
   ],
-  web: [],
+  web: [
+    { src: '/screenshots/web-events.png', caption: 'Events' },
+    { src: '/screenshots/web-competitors.png', caption: 'Competitor list' },
+    { src: '/screenshots/web-card.png', caption: 'Competitor card' },
+    { src: '/screenshots/web-monitor.png', caption: 'Split monitor' },
+    { src: '/screenshots/web-protocols.png', caption: 'Results protocol' },
+  ],
 }
 
 const TABS: { key: Platform; label: string }[] = [
