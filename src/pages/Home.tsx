@@ -4,6 +4,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import LogoBadge from '../components/LogoBadge'
 import ScreenshotTabs from '../components/ScreenshotTabs'
+import Community from '../components/Community'
 
 const FEATURES: { title: string; body: string }[] = [
   {
@@ -123,6 +124,8 @@ export default function Home() {
           </Stack>
         </Container>
       </Box>
+
+      <Community />
 
       <Box sx={{ flexGrow: 1 }} />
       <Footer />

@@ -2,8 +2,6 @@ import { Box, Container, Typography, Link, Stack } from '@mui/material'
 import { Link as RouterLink } from 'react-router-dom'
 import LogoBadge from './LogoBadge'
 
-const GITHUB_URL = 'https://github.com/OpenEventor/OpenEventor'
-
 export default function Footer() {
   const year = new Date().getFullYear()
 
@@ -59,36 +57,6 @@ export default function Footer() {
               variant="body2"
             >
               Privacy Policy
-            </Link>
-            <Link
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              color="text.secondary"
-              underline="hover"
-              variant="body2"
-            >
-              GitHub
-            </Link>
-            <Link
-              href="https://reddit.com/r/openeventor"
-              target="_blank"
-              rel="noopener noreferrer"
-              color="text.secondary"
-              underline="hover"
-              variant="body2"
-            >
-              Reddit
-            </Link>
-            <Link
-              href="https://t.me/openeventor"
-              target="_blank"
-              rel="noopener noreferrer"
-              color="text.secondary"
-              underline="hover"
-              variant="body2"
-            >
-              Telegram
             </Link>
           </Stack>
         </Stack>

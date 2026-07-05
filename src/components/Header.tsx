@@ -2,8 +2,6 @@ import { AppBar, Toolbar, Box, Typography, Button, Container } from '@mui/materi
 import { Link as RouterLink } from 'react-router-dom'
 import LogoBadge from './LogoBadge'
 
-const GITHUB_URL = 'https://github.com/OpenEventor/OpenEventor'
-
 export default function Header() {
   return (
     <AppBar
@@ -43,14 +41,6 @@ export default function Header() {
           </Button>
           <Button component={RouterLink} to="/downloads" sx={{ color: 'text.primary', fontWeight: 600 }}>
             Downloads
-          </Button>
-          <Button
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            sx={{ color: 'text.secondary', display: { xs: 'none', sm: 'inline-flex' } }}
-          >
-            GitHub
           </Button>
           <Button
             component={RouterLink}
