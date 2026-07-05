@@ -41,6 +41,14 @@ const SIZES: Record<Platform, { center: { xs: number; md: number }; side: { xs: 
   web: { center: { xs: 320, md: 560 }, side: { xs: 180, md: 300 } },
 }
 
+// Corner rounding per platform. iPad UI reaches close to the corners, so a big
+// radius clips the interface — keep it small there; iPhone shots tolerate rounder.
+const RADIUS: Record<Platform, number> = {
+  iphone: 3,
+  ipad: 0.75,
+  web: 1.25,
+}
+
 function Chevron({ dir }: { dir: 'left' | 'right' }) {
   return (
     <Box component="svg" viewBox="0 0 24 24" sx={{ width: 26, height: 26, fill: 'currentColor' }}>
@@ -73,6 +81,7 @@ export default function ScreenshotTabs() {
 
   const shots = SHOTS[tab]
   const size = SIZES[tab]
+  const radius = RADIUS[tab]
   const n = shots.length
 
   const go = (delta: number) => setIndex((i) => (i + delta + n) % n)
@@ -133,7 +142,7 @@ export default function ScreenshotTabs() {
                       width: center ? size.center : size.side,
                       height: 'auto',
                       flexShrink: 0,
-                      borderRadius: 3,
+                      borderRadius: radius,
                       bgcolor: '#fff',
                       border: '1px solid',
                       borderColor: 'divider',

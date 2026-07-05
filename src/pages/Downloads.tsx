@@ -88,8 +88,17 @@ export default function Downloads() {
             />
             <DownloadCard
               title="Demo database"
-              desc="A ready-made sample event to open in the app or the web version."
-              action={<Chip label="Coming soon" color="primary" sx={{ fontWeight: 600 }} />}
+              desc="A ready-made sample event (SQLite .db) to open in the app or the web version."
+              action={
+                <Button
+                  variant="contained"
+                  href="/openeventor-demo.db"
+                  download="openeventor-demo.db"
+                  sx={{ px: 3, py: 1.25 }}
+                >
+                  Download .db
+                </Button>
+              }
             />
             <DownloadCard
               title="Prebuilt releases"
