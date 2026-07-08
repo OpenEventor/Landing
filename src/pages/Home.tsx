@@ -3,6 +3,7 @@ import { Link as RouterLink } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import LogoBadge from '../components/LogoBadge'
+import AppStoreBadge from '../components/AppStoreBadge'
 import ScreenshotTabs from '../components/ScreenshotTabs'
 import Community from '../components/Community'
 
@@ -84,17 +85,17 @@ export default function Home() {
               and iPad.
             </Typography>
 
-            <Box sx={{ pt: 2 }}>
+            <Stack spacing={1.5} alignItems="center" sx={{ pt: 2 }}>
+              <AppStoreBadge />
               <Button
                 component={RouterLink}
                 to="/downloads"
-                variant="contained"
-                size="large"
-                sx={{ px: 4, py: 1.5, fontSize: '1.05rem' }}
+                variant="text"
+                sx={{ color: 'text.secondary', fontWeight: 600 }}
               >
-                Downloads
+                All downloads — Web, macOS, demo database
               </Button>
-            </Box>
+            </Stack>
           </Stack>
         </Container>
       </Box>

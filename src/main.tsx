@@ -10,6 +10,7 @@ import '@fontsource/inter/800.css'
 
 import theme from './theme'
 import ScrollToTop from './components/ScrollToTop'
+import AppInstallBanner from './components/AppInstallBanner'
 import Home from './pages/Home'
 import Downloads from './pages/Downloads'
 import Privacy from './pages/Privacy'
@@ -18,6 +19,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider theme={theme}>
       <CssBaseline />
+      <AppInstallBanner />
       <BrowserRouter>
         <ScrollToTop />
         <Routes>

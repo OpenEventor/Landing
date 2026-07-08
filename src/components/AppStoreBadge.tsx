@@ -1,14 +1,17 @@
-import { Box, Typography, Chip } from '@mui/material'
+import { Box, Typography } from '@mui/material'
+import { APP_STORE_URL } from '../appStore'
 
 /**
- * An App Store-style badge rendered in a visibly disabled "coming soon"
- * state — the app isn't live yet, so this is not a working link.
+ * Working "Download on the App Store" badge — links to the live listing.
  */
 export default function AppStoreBadge() {
   return (
     <Box
-      role="button"
-      aria-disabled="true"
+      component="a"
+      href={APP_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Download OpenEventor on the App Store"
       sx={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -16,13 +19,13 @@ export default function AppStoreBadge() {
         px: 2,
         py: 1.25,
         borderRadius: 2,
-        bgcolor: '#1a1a1a',
+        bgcolor: '#000000',
         color: '#ffffff',
-        opacity: 0.55,
-        cursor: 'not-allowed',
+        textDecoration: 'none',
         userSelect: 'none',
-        position: 'relative',
         minWidth: 210,
+        transition: 'transform .15s ease, opacity .15s ease',
+        '&:hover': { opacity: 0.88, transform: 'translateY(-1px)' },
       }}
     >
       {/* Apple logo */}
@@ -38,22 +41,6 @@ export default function AppStoreBadge() {
           App Store
         </Typography>
       </Box>
-
-      <Chip
-        label="Coming soon"
-        size="small"
-        sx={{
-          position: 'absolute',
-          top: -12,
-          right: -8,
-          height: 22,
-          fontSize: 11,
-          fontWeight: 700,
-          color: '#fff',
-          bgcolor: 'primary.main',
-          opacity: 1,
-        }}
-      />
     </Box>
   )
 }
