@@ -10,6 +10,7 @@ import '@fontsource/inter/800.css'
 
 import theme from './theme'
 import ScrollToTop from './components/ScrollToTop'
+import MetrikaTracker from './components/MetrikaTracker'
 import AppInstallBanner from './components/AppInstallBanner'
 import Home from './pages/Home'
 import Downloads from './pages/Downloads'
@@ -22,6 +23,7 @@ createRoot(document.getElementById('root')!).render(
       <AppInstallBanner />
       <BrowserRouter>
         <ScrollToTop />
+        <MetrikaTracker />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/downloads" element={<Downloads />} />
