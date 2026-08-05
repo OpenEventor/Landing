@@ -1,5 +1,5 @@
 Package: openeventor-hub
-Version: 0.2.6
+Version: 0.3.0
 Architecture: aarch64_cortex-a53_neon-vfpv4
 Maintainer: OpenEventor <info@openeventor.com>
 Section: net
@@ -8,12 +8,12 @@ Installed-Size: 9921
 Description: OpenEventor Hub - universal timing backend. Connects to timing
  hardware (RFID / e-punch) and serves punches to OpenEventor apps over a simple
  pull API. Auto-discovers readers on the LAN; runs as a procd service.
-Filename: openeventor-hub_0.2.6_aarch64_neon.ipk
-Size: 4226424
-SHA256sum: c6636d604a8a0554945e8b4c4cb7b7f38ef5e3b6574f0cb8e9af2863fbafc0cc
+Filename: openeventor-hub_0.3.0_aarch64_neon.ipk
+Size: 4227344
+SHA256sum: 2f841a163d3b1a04f6f67ea64d1760e8c1ed6f87b56f714c5fa3b57e4ee4129b
 
 Package: openeventor-hub
-Version: 0.2.6
+Version: 0.3.0
 Architecture: aarch64_cortex-a53
 Maintainer: OpenEventor <info@openeventor.com>
 Section: net
@@ -22,12 +22,12 @@ Installed-Size: 9921
 Description: OpenEventor Hub - universal timing backend. Connects to timing
  hardware (RFID / e-punch) and serves punches to OpenEventor apps over a simple
  pull API. Auto-discovers readers on the LAN; runs as a procd service.
-Filename: openeventor-hub_0.2.6_arm64.ipk
-Size: 4226409
-SHA256sum: e33095f6ac0808154a9e69654908c2d26d73d545cc1de8a2483921d67ae63f4c
+Filename: openeventor-hub_0.3.0_arm64.ipk
+Size: 4227335
+SHA256sum: 4dd34921ae12e942508cb120edfb316f4a1eb0356c7a1b90993318f7c2752f72
 
 Package: openeventor-hub
-Version: 0.2.6
+Version: 0.3.0
 Architecture: arm_cortex-a7
 Maintainer: OpenEventor <info@openeventor.com>
 Section: net
@@ -36,12 +36,12 @@ Installed-Size: 10113
 Description: OpenEventor Hub - universal timing backend. Connects to timing
  hardware (RFID / e-punch) and serves punches to OpenEventor apps over a simple
  pull API. Auto-discovers readers on the LAN; runs as a procd service.
-Filename: openeventor-hub_0.2.6_armv7.ipk
-Size: 4327543
-SHA256sum: 8e2a15137d6fa7f27654d57c2d70b0d46ac76d534a750730f6970a40b12e7476
+Filename: openeventor-hub_0.3.0_armv7.ipk
+Size: 4327958
+SHA256sum: 9e00f280580ab37582a7606e6fc49933eb59d434a56efc035bbd6b4666138e23
 
 Package: openeventor-hub
-Version: 0.2.6
+Version: 0.3.0
 Architecture: arm_cortex-a7_neon-vfpv4
 Maintainer: OpenEventor <info@openeventor.com>
 Section: net
@@ -50,12 +50,12 @@ Installed-Size: 10113
 Description: OpenEventor Hub - universal timing backend. Connects to timing
  hardware (RFID / e-punch) and serves punches to OpenEventor apps over a simple
  pull API. Auto-discovers readers on the LAN; runs as a procd service.
-Filename: openeventor-hub_0.2.6_armv7_neon.ipk
-Size: 4327558
-SHA256sum: b7dd1a13f4ff7ed75fa1945e06d1cab2c9f659c5064b1e234db56ccc09a940d3
+Filename: openeventor-hub_0.3.0_armv7_neon.ipk
+Size: 4327972
+SHA256sum: d2af64b1d89d30c3eca627dd485fba5d46c7b3f61123a3a6f553a08135afb96c
 
 Package: openeventor-hub
-Version: 0.2.6
+Version: 0.3.0
 Architecture: mips_24kc
 Maintainer: OpenEventor <info@openeventor.com>
 Section: net
@@ -64,12 +64,12 @@ Installed-Size: 7297
 Description: OpenEventor Hub - universal timing backend. Connects to timing
  hardware (RFID / e-punch) and serves punches to OpenEventor apps over a simple
  pull API. Auto-discovers readers on the LAN; runs as a procd service.
-Filename: openeventor-hub_0.2.6_mips.ipk
-Size: 2657826
-SHA256sum: 11172e8720b3962932a00034d98e4abefb786f6fb2b741ffabf65038d0fabaa2
+Filename: openeventor-hub_0.3.0_mips.ipk
+Size: 2658874
+SHA256sum: ed827226f7971e9b2609bbed12feb644c35ac883d88c696f538e05ccfc8095b2
 
 Package: openeventor-hub
-Version: 0.2.6
+Version: 0.3.0
 Architecture: mipsel_24kc
 Maintainer: OpenEventor <info@openeventor.com>
 Section: net
@@ -78,21 +78,21 @@ Installed-Size: 7297
 Description: OpenEventor Hub - universal timing backend. Connects to timing
  hardware (RFID / e-punch) and serves punches to OpenEventor apps over a simple
  pull API. Auto-discovers readers on the LAN; runs as a procd service.
-Filename: openeventor-hub_0.2.6_mipsel.ipk
-Size: 2613268
-SHA256sum: 39ef7d037d79a256f32785737d185b3368ed0dab21560b091482341cbb7ddd5d
+Filename: openeventor-hub_0.3.0_mipsel.ipk
+Size: 2613917
+SHA256sum: 5fd38f830530eefffeee5843f0060455bd4d81469415f2f7c7c085d08cb6b524
 
 Package: openeventor-hub
-Version: 0.2.6
+Version: 0.3.0
 Architecture: x86_64
 Maintainer: OpenEventor <info@openeventor.com>
 Section: net
 Priority: optional
-Installed-Size: 10381
+Installed-Size: 10385
 Description: OpenEventor Hub - universal timing backend. Connects to timing
  hardware (RFID / e-punch) and serves punches to OpenEventor apps over a simple
  pull API. Auto-discovers readers on the LAN; runs as a procd service.
-Filename: openeventor-hub_0.2.6_x86_64.ipk
-Size: 4537681
-SHA256sum: 9db02b3f07481fded7b29aa7b3997e6385cedb048516e64379352eac47875eb7
+Filename: openeventor-hub_0.3.0_x86_64.ipk
+Size: 4538399
+SHA256sum: 2a9f520ab5f672dcb5e71db78e399a21f93a2f9ee79dce065de8f2bd97417ed4
 
