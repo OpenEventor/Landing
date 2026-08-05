@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenEventor on a router</title>
+<meta name="description" content="Install the OpenEventor Hub on an OpenWrt router. One address, no SSH, no firmware flashing.">
+<link rel="icon" href="/logo.svg">
+<style>
+  :root { --brand:#D87000; --ink:#1a1a1a; --muted:#5c5c5c; --line:#e6e6e6; --bg:#fff; --code:#f6f6f4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#ececec; --muted:#a5a5a5; --line:#2c2c2c; --bg:#141414; --code:#1e1e1e; }
+  }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width:44rem; margin:0 auto; padding:3rem 1.25rem 5rem }
+  a { color:var(--brand) }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 .5rem }
+  h2 { font-size:1.15rem; margin:2.5rem 0 .75rem }
+  .lede { color:var(--muted); font-size:1.05rem; margin:0 0 2rem }
+  .feed { display:flex; gap:.5rem; align-items:stretch; margin:1rem 0 .5rem; flex-wrap:wrap }
+  .feed code { flex:1 1 20rem; background:var(--code); border:1px solid var(--line); border-radius:.5rem;
+    padding:.85rem 1rem; font-size:1rem; overflow-x:auto; white-space:nowrap }
+  .feed button { background:var(--brand); color:#fff; border:0; border-radius:.5rem; padding:0 1.25rem;
+    font-size:.95rem; font-weight:600; cursor:pointer }
+  .feed button:active { transform:translateY(1px) }
+  ol { padding-left:1.25rem } li { margin:.5rem 0 }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace }
+  pre { background:var(--code); border:1px solid var(--line); border-radius:.5rem; padding:1rem;
+    overflow-x:auto; font-size:.9rem }
+  table { border-collapse:collapse; width:100%; font-size:.95rem }
+  td, th { text-align:left; padding:.5rem .75rem; border-bottom:1px solid var(--line) }
+  .note { color:var(--muted); font-size:.95rem }
+  footer { margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>OpenEventor on a router</h1>
+  <p class="lede">The Hub turns an OpenWrt router into the timing backend for your event: it talks to
+  your timing hardware and serves the results to every phone and laptop at the finish. No internet
+  needed once it is set up.</p>
+
+  <h2>Add the software source</h2>
+  <p>Open your router's admin panel, find the plug-in or package manager, and add this address as a
+  custom software source:</p>
+
+  <div class="feed">
+    <code id="feed">https://openeventor.com/openwrt/</code>
+    <button onclick="navigator.clipboard.writeText(document.getElementById('feed').textContent);this.textContent='Copied'">Copy</button>
+  </div>
+  <p class="note">The same address works for every router — the right package for your hardware is
+  picked automatically.</p>
+
+  <h2>On a GL.iNet router</h2>
+  <ol>
+    <li><strong>Applications → Plug-ins → Manage Sources</strong></li>
+    <li>Name it <code>openeventor</code>, paste the address above, press <strong>+</strong>, then <strong>Apply</strong></li>
+    <li>Press <strong>Refresh</strong>, search for <code>openeventor-hub</code>, press <strong>Install</strong></li>
+  </ol>
+  <p>Then open <code>http://192.168.8.1:9000</code> in a browser — that is the Hub's dashboard.
+  If your router uses a different address, use that one with <code>:9000</code> on the end.</p>
+
+  <h2>From a terminal</h2>
+  <pre>echo "src/gz openeventor https://openeventor.com/openwrt" &gt;&gt; /etc/opkg/customfeeds.conf
+opkg update
+opkg install openeventor-hub</pre>
+
+  <h2>What gets installed</h2>
+  <table>
+    <tr><th>Service</th><td>starts on boot, restarts if it ever stops</td></tr>
+    <tr><th>Port</th><td>9000, opened to your local network automatically</td></tr>
+    <tr><th>Timing hardware</th><td>found on its own — over the network, or plugged into the router's USB port</td></tr>
+    <tr><th>Data</th><td>every punch stored on the router and kept across restarts</td></tr>
+  </table>
+
+  <h2>Supported hardware</h2>
+  <p>Any router running OpenWrt on ARM, MIPS or x86 — including the GL.iNet Beryl, Slate and Flint
+  families. Timing systems currently supported: SPORTident stations over USB, and CHAFON CF816 /
+  UHFReader288 RFID readers over the network. More are added as we get our hands on them.</p>
+
+  <footer>
+    Questions, or hardware you would like supported —
+    <a href="https://t.me/openeventor">Telegram</a> ·
+    <a href="https://github.com/OpenEventor/OpenEventor">GitHub</a>
+  </footer>
+
+</div>
+</body>
+</html>
