@@ -1,1 +1,4 @@
+# Static pages must win over the SPA catch-all below.
+/router    /router/    301
+
 /*    /index.html   200
