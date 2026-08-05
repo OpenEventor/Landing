@@ -1,0 +1,8 @@
+# The package index must not go stale: opkg re-reads it on every update, and a
+# cached copy means a router keeps installing the version we shipped hours ago.
+/openwrt/Packages*
+  Cache-Control: public, max-age=60, must-revalidate
+
+# Package files never change under a given name, so they can be cached forever.
+/openwrt/*.ipk
+  Cache-Control: public, max-age=31536000, immutable
